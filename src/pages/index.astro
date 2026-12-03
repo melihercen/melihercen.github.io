@@ -1,59 +1,211 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import PostList from '../components/PostList.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<section class="hero">
+				<p class="kicker">// web · ağ · ctf · linux</p>
+				<h1>Siber güvenlik notları</h1>
+				<p class="lead">
+					Sızma testi, ağ keşfi ve savunma üzerine denediklerimi; çözdüğüm CTF sorularını ve
+					kullandığım araçları burada topluyorum.
+				</p>
+
+				<div class="terminal" aria-label="Terminal tanıtımı">
+					<div class="terminal-bar">
+						<span class="dot red"></span>
+						<span class="dot yellow"></span>
+						<span class="dot green"></span>
+						<span class="terminal-title">melih@sec: ~</span>
+					</div>
+					<pre><code><span class="p">melih@sec:~$</span> whoami
+siber güvenlik araştırmacısı · CTF oyuncusu
+
+<span class="p">melih@sec:~$</span> cat odak.txt
+web güvenliği, ağ keşfi, yetki yükseltme, olay müdahalesi
+
+<span class="p">melih@sec:~$</span> ./izle.sh
+<span class="dim">[*] notlar yükleniyor...</span>
+<span class="ok">[+] hazır.</span> <span class="caret" aria-hidden="true"></span></code></pre>
+				</div>
+			</section>
+
+			<section class="latest">
+				<div class="section-head">
+					<h2><span class="hash">#</span> son yazılar</h2>
+					<a class="all" href="/blog/">tümü &rarr;</a>
+				</div>
+				<PostList posts={posts} />
+			</section>
+
+			<section class="focus">
+				<h2><span class="hash">#</span> odak alanları</h2>
+				<ul class="chips">
+					<li>web güvenliği</li>
+					<li>ağ keşfi</li>
+					<li>ctf</li>
+					<li>linux</li>
+					<li>olay müdahalesi</li>
+				</ul>
+			</section>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.hero {
+		padding-bottom: 3.5rem;
+	}
+	.kicker {
+		margin: 0 0 0.9rem;
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		letter-spacing: 0.04em;
+		color: var(--accent);
+	}
+	h1 {
+		margin-bottom: 1rem;
+		font-size: clamp(2.1rem, 5vw, 2.9rem);
+	}
+	.lead {
+		max-width: 60ch;
+		margin-bottom: 2.5rem;
+		font-size: 1.05rem;
+		color: var(--text);
+	}
+	.terminal {
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: rgba(5, 8, 12, 0.92);
+		box-shadow:
+			0 0 0 1px rgba(56, 248, 160, 0.04),
+			0 18px 50px -20px rgba(0, 0, 0, 0.9);
+		overflow: hidden;
+	}
+	.terminal-bar {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.65rem 0.9rem;
+		background: var(--panel-2);
+		border-bottom: 1px solid var(--border);
+	}
+	.dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+	}
+	.dot.red {
+		background: #ff5f57;
+	}
+	.dot.yellow {
+		background: #febc2e;
+	}
+	.dot.green {
+		background: #28c840;
+	}
+	.terminal-title {
+		margin-left: 0.5rem;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		color: var(--muted);
+	}
+	.terminal pre {
+		margin: 0;
+		padding: 1.25rem 1.4rem;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		font-size: 0.82rem;
+		line-height: 1.75;
+		color: #b6e8cf;
+	}
+	.terminal code {
+		padding: 0;
+		background: none;
+		border: 0;
+		font-size: inherit;
+		color: inherit;
+	}
+	.p {
+		color: var(--accent);
+	}
+	.dim {
+		color: var(--muted);
+	}
+	.ok {
+		color: var(--accent-2);
+	}
+	.latest {
+		margin-bottom: 3.5rem;
+	}
+	.section-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1rem;
+	}
+	.section-head h2,
+	.focus h2 {
+		margin: 0;
+		font-size: 0.95rem;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+	}
+	.hash {
+		color: var(--accent);
+	}
+	.all {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		text-decoration: none;
+	}
+	.all:hover {
+		text-decoration: underline;
+	}
+	.focus {
+		padding-top: 2rem;
+		border-top: 1px solid var(--border);
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 1rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.chips li {
+		padding: 0.3rem 0.7rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: var(--panel);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--muted);
+	}
+	@media (max-width: 520px) {
+		.terminal pre {
+			font-size: 0.7rem;
+			padding: 1rem;
+		}
+	}
+</style>

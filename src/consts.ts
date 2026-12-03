@@ -1,5 +1,6 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
+// Site genelinde kullanılan sabitler.
 
-export const SITE_TITLE = 'Astro Blog';
-export const SITE_DESCRIPTION = 'Welcome to my website!';
+export const SITE_TITLE = 'melih@sec';
+export const SITE_DESCRIPTION =
+	'Siber güvenlik, sızma testi, ağ keşfi ve CTF üzerine Türkçe teknik notlar.';
+export const GITHUB_URL = 'https://github.com/melihercen';
